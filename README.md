@@ -1,32 +1,28 @@
-# Day 10: Musical instrument — Advent of AI Slop
+# Day 10: Fourier Synth — Advent of AI Slop
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+A minimal, one-page Fourier synthesizer built for [Advent of AI Slop](https://advent-of-slop.quesma.com) (Day 10, 10 December 2026: *Musical instrument*).
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+## What it does
 
-## Publishing
+- **Waveform $y(t)$**: displays one period of the synthesized wave; draw directly on the curve to compute its Fourier series in real time.
+- **Frequency $|c_n|$**: displays harmonics $n = 1 \dots 24$; drag across bars to sculpt amplitudes, or adjust the harmonic cutoff slider $N$ to hear the Fourier series converge.
+- **Play**: pentatonic (default) or chromatic strip playable by mouse/touch glissando or keyboard, plus a **Hold** (`Space`) drone toggle so you can sculpt timbre while a note sustains.
+- **Presets & phase**: one-click Sine, Triangle, Saw, Square, Clarinet, and Organ spectra, plus **Shuffle φ** to randomize harmonic phases (changing the waveform while keeping the spectrum and perceived timbre intact).
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+## Sources
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+None — all audio is synthesized live in the browser with the Web Audio API (`PeriodicWave`), and all visuals are rendered with HTML5 Canvas and vanilla TypeScript (zero runtime dependencies).
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+## How it was made
 
-## More
+- **Agent**: Antigravity CLI
+- **Model**: Gemini
+- **Tokens**: single interactive session (see session usage summary)
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
-
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+## Commands
 
 ```sh
 pnpm install
 pnpm dev      # http://localhost:5173/
-pnpm build
+pnpm build    # typecheck and build to dist/
 ```
