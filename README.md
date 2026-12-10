@@ -1,4 +1,4 @@
-# My Advent of AI Slop entry
+# Day 10: Musical instrument — Advent of AI Slop
 
 A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
 2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
